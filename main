@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИП Ветров | Строительство домов в Иркутской области</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafc;
+            color: #1e293b;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Типографика */
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            margin-bottom: 20px;
+            letter-spacing: -0.01em;
+        }
+
+        .section-subhead {
+            font-size: 1.2rem;
+            color: #4b5565;
+            max-width: 700px;
+            margin: 0 auto 48px;
+            font-weight: 400;
+        }
+
+        /* Шапка */
+        .navbar {
+            padding: 24px 0;
+            background: transparent;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(12px);
+            background-color: rgba(249, 250, 252, 0.8);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            font-family: 'Manrope', sans-serif;
+            color: #0f2b3d;
+        }
+
+        .logo span {
+            color: #b68b5c;
+        }
+
+        .nav-links a {
+            margin-left: 40px;
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 1.05rem;
+        }
+
+        .nav-links a:hover {
+            color: #b68b5c;
+        }
+
+        /* Hero секция */
+        .hero {
+            padding: 60px 0 80px;
+            background: linear-gradient(145deg, #ffffff 0%, #f2f5f9 100%);
+            border-bottom-left-radius: 48px;
+            border-bottom-right-radius: 48px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-title {
+            margin: 20px 0 24px;
+        }
+
+        .hero-text {
+            font-size: 1.25rem;
+            color: #334155;
+            margin-bottom: 32px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+        }
+
+        .stat-item {
+            font-weight: 600;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #b68b5c;
+            line-height: 1;
+        }
+
+        .hero-image {
+            background: url('https://placehold.co/600x500/e9eef3/1e293b?text=Дом+в+тайге') no-repeat center center/cover;
+            border-radius: 32px;
+            height: 460px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transition: transform 0.4s ease;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.02);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #1e293b;
+            color: white;
+            font-weight: 600;
+            padding: 16px 42px;
+            border-radius: 40px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background-color: #b68b5c;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -5px rgba(182, 139, 92, 0.3);
+        }
+
+        /* Секции */
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-light {
+            background-color: #ffffff;
+        }
+
+        .section-dark {
+            background-color: #f0f4f9;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Карточки услуг */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 36px 24px 30px;
+            border-radius: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 30px -12px rgba(0, 0, 0, 0.15);
+            border-color: #e2d9cf;
+        }
+
+        .service-icon {
+            font-size: 2.8rem;
+            color: #b68b5c;
+            margin-bottom: 24px;
+        }
+
+        .service-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 16px;
+        }
+
+        .service-card p {
+            color: #4a5568;
+        }
+
+        /* Галерея/проекты */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .project-item {
+            border-radius: 24px;
+            overflow: hidden;
+            height: 280px;
+            background-color: #ccc;
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .project-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .project-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Особенности */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px 80px;
+            text-align: left;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            background: #1e293b;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        /* Преимущества работы */
+        .benefits {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+        }
+
+        .benefit-item {
+            background: white;
+            padding: 32px 28px;
+            border-radius: 40px;
+            flex: 1 1 220px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        /* Адаптив */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-stats {
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+            }
+        }
+
+        /* Футер */
+        .footer {
+            background: #0f2b3d;
+            color: #d1d9e6;
+            padding: 48px 0 24px;
+            border-top-left-radius: 48px;
+            border-top-right-radius: 48px;
+        }
+
+        .footer .logo {
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            margin-top: 40px;
+            padding-top: 24px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        /* Доп. кнопка наверх */
+        .up-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #b68b5c;
+            width: 50px;
+            height: 50px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: 0.2s;
+            z-index: 99;
+            border: none;
+        }
+
+        .up-button:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        .accent {
+            color: #b68b5c;
+        }
+    </style>
+</head>
+<body>
+
+<div class="up-button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<nav class="navbar">
+    <div class="container nav-container">
+        <div class="logo">ИП Ветров<span>.</span></div>
+        <div class="nav-links">
+            <a href="#about">О нас</a>
+            <a href="#services">Услуги</a>
+            <a href="#projects">Проекты</a>
+            <a href="#features">Технологии</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <p class="accent" style="font-weight: 600; letter-spacing: 1px;">СТРОИТЕЛЬСТВО В ИРКУТСКОЙ ОБЛАСТИ</p>
+            <h1 class="hero-title">Дома, которые переживают зиму</h1>
+            <p class="hero-text">Строим надежные, тёплые дома из камня и дерева с учётом сурового климата Сибири. Полный цикл — от проекта до отделки.</p>
+            <a href="#contact-form" class="btn">Получить консультацию</a>
+            <div class="hero-stats" style="margin-top: 48px;">
+                <div class="stat-item"><span class="stat-number">>80</span> <span>построенных домов</span></div>
+                <div class="stat-item"><span class="stat-number">12</span> <span>лет опыта</span></div>
+            </div>
+        </div>
+        <div class="hero-image"></div>
+    </div>
+</section>
+
+<section id="about" class="section section-light">
+    <div class="container text-center">
+        <h2>Строим для людей и природы</h2>
+        <div class="section-subhead">ИП Ветров — местная компания с глубоким пониманием иркутской земли, перепадов температур и особенностей грунта.</div>
+        <div style="display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; max-width: 1000px; margin: 32px auto 0;">
+            <div style="flex:1; min-width: 250px;"><i class="fas fa-check-circle accent" style="font-size: 2rem; margin-bottom: 8px;"></i><h3>Индивидуальный подход</h3><p>Учитываем все пожелания, составляем смету точно.</p></div>
+            <div style="flex:1; min-width: 250px;"><i class="fas fa-tree accent" style="font-size: 2rem; margin-bottom: 8px;"></i><h3>Экологичные материалы</h3><p>Только проверенные пиломатериалы и качественный камень.</p></div>
+            <div style="flex:1; min-width: 250px;"><i class="fas fa-snowflake accent" style="font-size: 2rem; margin-bottom: 8px;"></i><h3>Адаптация к холоду</h3><p>Усиленное утепление, продуманная вентиляция.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Услуги -->
+<section id="services" class="section section-dark">
+    <div class="container text-center">
+        <h2>Наши услуги</h2>
+        <div class="section-subhead">От фундамента до кровли — делаем всё сами, без субподрядчиков.</div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-home"></i></div>
+                <h3>Дома из бруса</h3>
+                <p>Классика для Сибири: тёплые, дышащие, с правильной усадкой.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-warehouse"></i></div>
+                <h3>Каркасные дома</h3>
+                <p>Быстровозводимые и энергоэффективные. Под ключ за 3 месяца.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-castle"></i></div>
+                <h3>Коттеджи из камня</h3>
+                <p>Монолит и газобетон — основательность на века.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-bath"></i></div>
+                <h3>Бани и беседки</h3>
+                <p>Комплексы для отдыха с дровяными печами.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="section section-light">
+    <div class="container">
+        <h2 class="text-center">Последние проекты</h2>
+        <div class="section-subhead text-center">Реализованные объекты в Иркутске, Шелехове, Ангарске и районах области.</div>
+        <div class="projects-grid">
+            <div class="project-item"><img src="https://placehold.co/600x400/3a4a5a/ffffff?text=Дом+в+соснах" alt="дом 1"></div>
+            <div class="project-item"><img src="https://placehold.co/600x400/5a6b7a/ffffff?text=Усадьба+у+Байкала" alt="дом 2"></div>
+            <div class="project-item"><img src="https://placehold.co/600x400/2b3a4a/ffffff?text=Зимний+дом" alt="дом 3"></div>
+            <div class="project-item"><img src="https://placehold.co/600x400/4a5b6b/ffffff?text=Коттедж+с+мансардой" alt="дом 4"></div>
+            <div class="project-item"><img src="https://placehold.co/600x400/1e2e3e/ffffff?text=Банный+комплекс" alt="дом 5"></div>
+            <div class="project-item"><img src="https://placehold.co/600x400/6b7c8c/ffffff?text=Дача+в+лесу" alt="дом 6"></div>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="section section-dark">
+    <div class="container">
+        <h2 class="text-center">Строим по‑сибирски</h2>
+        <div class="section-subhead text-center">Используем технологии, проверенные местными морозами.</div>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-temperature-low"></i></div>
+                <div class="feature-text"><h4>Утепление 250 мм</h4><p>Минеральная вата или ЭППС — никаких мостиков холода.</p></div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-wind"></i></div>
+                <div class="feature-text"><h4>Ветрозащита</h4><p>Специальные мембраны от продувания в метели.</p></div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-tint"></i></div>
+                <div class="feature-text"><h4>Гидроизоляция фундамента</h4><p>Для высокого уровня грунтовых вод.</p></div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-wood"></i></div>
+                <div class="feature-text"><h4>Сухой лес камерной сушки</h4><p>Минимизируем усадку и трещины.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact-form" class="section" style="background: #e1e8f0; border-radius: 48px; margin: 40px 24px; padding: 70px 24px;">
+    <div class="container text-center" style="max-width: 700px;">
+        <h2>Хотите надёжный дом в Иркутской области?</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 32px;">Оставьте заявку — мы свяжемся с вами для бесплатного расчёта.</p>
+        <form onsubmit="event.preventDefault(); alert('Спасибо! Мы свяжемся с вами (демо-режим).');" style="display: flex; flex-direction: column; gap: 16px; max-width: 450px; margin: 0 auto;">
+            <input type="text" placeholder="Ваше имя" style="padding: 16px 24px; border-radius: 40px; border: 1px solid #ccc; font-size: 1rem;" required>
+            <input type="text" placeholder="Интересующий проект" style="padding: 16px 24px; border-radius: 40px; border: 1px solid #ccc; font-size: 1rem;">
+            <button type="submit" class="btn" style="background: #1e293b; width: 100%;">Отправить заявку</button>
+        </form>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="logo">ИП Ветров<span style="color: #b68b5c;">.</span></div>
+        <div style="margin: 16px 0 32px; max-width: 400px;">Строительство деревянных и каменных домов в Иркутской области под ключ.</div>
+        <div style="display: flex; gap: 24px; justify-content: center; font-size: 1.8rem; margin: 36px 0 20px;">
+            <a href="#" style="color: #d1d9e6;"><i class="fab fa-vk"></i></a>
+            <a href="#" style="color: #d1d9e6;"><i class="fab fa-telegram"></i></a>
+            <a href="#" style="color: #d1d9e6;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div class="footer-bottom">
+            © 2025 ИП Ветров. Все права защищены. (демо-сайт)
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const target = document.querySelector(targetId);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
